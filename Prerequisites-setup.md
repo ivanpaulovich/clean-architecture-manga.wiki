@@ -1,4 +1,6 @@
-* Run the `./mongodb.sh` script to download the MongoDB image and run it as a Docker container. 
+## Download and run MongoDB container
+
+Run the `./mongodb.sh` script to download the MongoDB image and run it as a Docker container. 
 Please wait until the ~400mb download to be complete.
 
 ```sh
@@ -7,7 +9,8 @@ mongo
 mongo
 56aaa704cabf95d55416b84cc123c8d85d3724b49bed6496c556068e685eb78a
 ```
-* Check Mongo image with the the following commands:
+
+## Check the Download
 
 ```sh
 $ docker images
@@ -17,6 +20,8 @@ $ docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
 ba28cf144478        mongo               "docker-entrypoint..."   2 days ago          Up 2 days           0.0.0.0:27017->27017/tcp                         setup_mongodb_1
 ```
+
+## Check the running container details
 
 ```sh
 $ docker ps
