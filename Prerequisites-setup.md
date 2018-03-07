@@ -1,19 +1,15 @@
-* Run the `./prerequisites.sh` script to download the MongoDB image and run as a Docker container. 
+* Run the `./mongodb.sh` script to download the MongoDB image and run it as a Docker container. 
 Please wait until the ~400mb download to be complete.
 
-```
-$ ./prerequisites.sh
-Pulling mongodb (mongo:latest)...
-latest: Pulling from library/mongo
-Digest: sha256:2c55bcc870c269771aeade05fc3dd3657800540e0a48755876a1dc70db1e76d9
-Status: Downloaded newer image for mongo:latest
-Creating setup_mongodb_1 ...
-Creating setup_mongodb_1
-Creating setup_mongodb_1 ... done
+```sh
+$ ./mongodb.sh
+mongo
+mongo
+56aaa704cabf95d55416b84cc123c8d85d3724b49bed6496c556068e685eb78a
 ```
 * Check Mongo image with the the following commands:
 
-```
+```sh
 $ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 mongo               latest              d22888af0ce0        17 hours ago        361MB
@@ -22,4 +18,10 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 ba28cf144478        mongo               "docker-entrypoint..."   2 days ago          Up 2 days           0.0.0.0:27017->27017/tcp                         setup_mongodb_1
 ```
 
-If everything goes well MongoDB will be running with the following connection string `mongodb://10.0.75.1:27017`.
+```sh
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS              PORTS                      NAMES
+56aaa704cabf        mongo               "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:27017->27017/tcp   mongo
+```
+
+If everything went well MongoDB will be running with the `mongodb://10.0.75.1:27017` connection string.
