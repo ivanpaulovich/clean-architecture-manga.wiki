@@ -179,3 +179,7 @@ public sealed class Withdraw : IUseCase
     }
 }
 ```
+
+### Bounded Context
+
+TBD
