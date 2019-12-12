@@ -183,3 +183,15 @@ public sealed class Withdraw : IUseCase
 ### Bounded Context
 
 TBD
+
+### Entity Factory
+
+TBD
+
+### Domain Service
+
+TBD
+
+### Application Service
+
+TBD
