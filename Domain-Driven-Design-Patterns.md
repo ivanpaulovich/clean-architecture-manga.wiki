@@ -53,6 +53,10 @@ public class Credit : ICredit
 
 Similar to Entities with the addition that Aggregate Root are responsible to keep the tree of objects consistent.
 
+- Owns entities object graph.
+- Ensure the child entities state are always consistent.
+- Define the transaction scope.
+
 ```c#
 public class Account : IAccount
 {
