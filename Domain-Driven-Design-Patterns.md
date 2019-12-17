@@ -57,6 +57,13 @@ Similar to Entities with the addition that Aggregate Root are responsible to kee
 - Ensure the child entities state are always consistent.
 - Define the transaction scope.
 
+Rules of thumb:
+
+- Protect business invariants inside Aggregate boundaries.
+- Design small Aggregates.
+- Reference other Aggregates by identity only.
+- Update other Aggregates using eventual consistency.
+
 ```c#
 public class Account : IAccount
 {
