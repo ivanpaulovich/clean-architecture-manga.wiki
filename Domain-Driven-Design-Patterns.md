@@ -2,10 +2,7 @@ The following patterns are known to describe business solutions.
 
 ### Value Object
 
-Describe the tiny domain business rules. Structures that are unique by the has of their properties. Are immutable.
-
-Tips: The IEquatable interface is not necessary to perform an equality check
-> The IEquatable interface is used by generic collection objects such as Dictionary<TKey,TValue>, List, and LinkedList when testing for equality in such methods as Contains, IndexOf, LastIndexOf, and Remove. It should be implemented for any object that might be stored in a generic collection.
+Encapsulate the tiny domain business rules. Structures that are unique by their properties and the whole object is immutable, once it is created its state can not change.
 
 ```c#
 public readonly struct Name
@@ -27,84 +24,127 @@ public readonly struct Name
 }
 ```
 
+Rules of thumb:
+
+1. The developer should make the Value Object serializable and deserializable.
+1. A Value Object can not reference an Entity or another mutable object.
+
 ### Entity
 
-Mutable objects unique identified by their IDs.
+Highly abstract and mutable objects unique identified by its IDs.
 
 ```c#
-public class Credit : ICredit
+public abstract class Credit : ICredit
 {
-    public Guid Id { get; protected set; }
-    public PositiveAmount Amount { get; protected set; }
+    /// <summary>
+    /// Gets or sets Id.
+    /// </summary>
+    public CreditId Id { get; protected set; }
+
+    /// <summary>
+    /// Gets or sets Amount.
+    /// </summary>
+    public PositiveMoney Amount { get; protected set; }
+
+    /// <summary>
+    /// Gets Description.
+    /// </summary>
     public string Description
     {
         get { return "Credit"; }
     }
+
+    /// <summary>
+    /// Gets or sets Transaction Date.
+    /// </summary>
     public DateTime TransactionDate { get; protected set; }
 
-    public PositiveAmount Sum(PositiveAmount amount)
+    /// <summary>
+    /// Calculate the sum of positive amounts.
+    /// </summary>
+    /// <param name="amount">Positive amount.</param>
+    /// <returns>The positive sum.</returns>
+    public PositiveMoney Sum(PositiveMoney amount)
     {
-        return Amount.Add(amount);
+        return this.Amount.Add(amount);
     }
 }
 ```
 
+Rules of Thumb:
+
+1. Entities are mutable.
+1. Entities are highly abstract.
+1. Entities do not need to be serializable.
+1. The entity state should be encapsulated to external access.
+
 ### Aggregate Root
 
-Similar to Entities with the addition that Aggregate Root are responsible to keep the tree of objects consistent.
+Similar to Entities with the addition that Aggregate Root are responsible to keep the graph of objects consistent.
 
-- Owns entities object graph.
-- Ensure the child entities state are always consistent.
-- Define the transaction scope.
-
-Rules of thumb:
-
-- Protect business invariants inside Aggregate boundaries.
-- Design small Aggregates.
-- Reference other Aggregates by identity only.
-- Update other Aggregates using eventual consistency.
+1. Owns entities object graph.
+1. Ensure the child entities state are always consistent.
+1. Define the transaction scope.
 
 ```c#
-public class Account : IAccount
+public abstract class Account : IAccount
 {
-    public Guid Id { get; protected set; }
-    public CreditsCollection Credits { get; protected set; }
-    public DebitsCollection Debits { get; protected set; }
-
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Account"/> class.
+    /// </summary>
     protected Account()
     {
-        Credits = new CreditsCollection();
-        Debits = new DebitsCollection();
+        this.Credits = new CreditsCollection();
+        this.Debits = new DebitsCollection();
     }
 
-    public ICredit Deposit(IEntityFactory entityFactory, PositiveAmount amountToDeposit)
+    /// <inheritdoc/>
+    public AccountId Id { get; protected set; }
+
+    /// <summary>
+    /// Gets or sets Credits List.
+    /// </summary>
+    public CreditsCollection Credits { get; protected set; }
+
+    /// <summary>
+    /// Gets or sets Debits List.
+    /// </summary>
+    public DebitsCollection Debits { get; protected set; }
+
+    /// <inheritdoc/>
+    public ICredit Deposit(IAccountFactory entityFactory, PositiveMoney amountToDeposit)
     {
-        var credit = entityFactory.NewCredit(this, amountToDeposit);
-        Credits.Add(credit);
+        var credit = entityFactory.NewCredit(this, amountToDeposit, DateTime.UtcNow);
+        this.Credits.Add(credit);
         return credit;
     }
 
-    public IDebit Withdraw(IEntityFactory entityFactory, PositiveAmount amountToWithdraw)
+    /// <inheritdoc/>
+    public IDebit Withdraw(IAccountFactory entityFactory, PositiveMoney amountToWithdraw)
     {
-        if (GetCurrentBalance().LessThan(amountToWithdraw))
-            return null;
+        if (this.GetCurrentBalance().LessThan(amountToWithdraw))
+        {
+            throw new MoneyShouldBePositiveException("Account has not enough funds.");
+        }
 
-        var debit = entityFactory.NewDebit(this, amountToWithdraw);
-        Debits.Add(debit);
+        var debit = entityFactory.NewDebit(this, amountToWithdraw, DateTime.UtcNow);
+        this.Debits.Add(debit);
         return debit;
     }
 
+    /// <inheritdoc/>
     public bool IsClosingAllowed()
     {
-        return GetCurrentBalance().IsZero();
+        return this.GetCurrentBalance().IsZero();
     }
 
-    public Amount GetCurrentBalance()
+    /// <inheritdoc/>
+    public Money GetCurrentBalance()
     {
-        var totalCredits = Credits
+        var totalCredits = this.Credits
             .GetTotal();
 
-        var totalDebits = Debits
+        var totalDebits = this.Debits
             .GetTotal();
 
         var totalAmount = totalCredits
@@ -115,7 +155,16 @@ public class Account : IAccount
 }
 ```
 
+Rules of thumb:
+
+1. Protect business invariants inside Aggregate boundaries.
+1. Design small Aggregates.
+1. Reference other Aggregates by identity only.
+1. Update other Aggregates using eventual consistency.
+
 ### Repository
+
+Provides persistence capabilities to Aggregate Roots.
 
 ```c#
 public sealed class CustomerRepository : ICustomerRepository
@@ -154,42 +203,85 @@ public sealed class CustomerRepository : ICustomerRepository
 }
 ```
 
+Rules of thumb:
+
+1. The repository is designed around the aggregate root.
+1. A repository for every entity is a code smell.
+
 ### Use Case
+
+It is the application entry point for an user interaction. It accepts an input message, executes the algorithm then it should give the output message to the Output port.
 
 ```c#
 public sealed class Withdraw : IUseCase
 {
-    // properties and constructor omitted
+    private readonly AccountService _accountService;
+    private readonly IOutputPort _outputPort;
+    private readonly IAccountRepository _accountRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Withdraw"/> class.
+    /// </summary>
+    /// <param name="accountService">Account Service.</param>
+    /// <param name="outputPort">Output Port.</param>
+    /// <param name="accountRepository">Account Repository.</param>
+    /// <param name="unitOfWork">Unit Of Work.</param>
+    public Withdraw(
+        AccountService accountService,
+        IOutputPort outputPort,
+        IAccountRepository accountRepository,
+        IUnitOfWork unitOfWork)
+    {
+        this._accountService = accountService;
+        this._outputPort = outputPort;
+        this._accountRepository = accountRepository;
+        this._unitOfWork = unitOfWork;
+    }
+
+    /// <summary>
+    /// Executes the Use Case.
+    /// </summary>
+    /// <param name="input">Input Message.</param>
+    /// <returns>Task.</returns>
     public async Task Execute(WithdrawInput input)
     {
-        IAccount account = await _accountRepository.Get(input.AccountId);
-        if (account is null)
+        try
         {
-            _outputHandler.Error($"The account {input.AccountId} does not exist or is already closed.");
+            var account = await this._accountRepository.Get(input.AccountId);
+            var debit = await this._accountService.Withdraw(account, input.Amount);
+
+            await this._unitOfWork.Save();
+
+            this.BuildOutput(debit, account);
+        }
+        catch (AccountNotFoundException notFoundEx)
+        {
+            this._outputPort.NotFound(notFoundEx.Message);
             return;
         }
-
-        IDebit debit = account.Withdraw(_entityFactory, input.Amount);
-
-        if (debit is null)
+        catch (MoneyShouldBePositiveException outOfBalanceEx)
         {
-            _outputHandler.Error($"The account {input.AccountId} does not have enough funds to withdraw {input.Amount}.");
+            this._outputPort.OutOfBalance(outOfBalanceEx.Message);
             return;
         }
+    }
 
-        await _accountRepository.Update(account, debit);
-        await _unitOfWork.Save();
-
-        WithdrawOutput output = new WithdrawOutput(
+    private void BuildOutput(IDebit debit, IAccount account)
+    {
+        var output = new WithdrawOutput(
             debit,
-            account.GetCurrentBalance()
-        );
+            account.GetCurrentBalance());
 
-        _outputHandler.Standard(output);
+        this._outputPort.Standard(output);
     }
 }
 ```
+
+Rules of thumb:
+
+* The use case implementation are close to a human readable language.
+* Ideally a class has a single use case.
 
 ### Bounded Context
 
