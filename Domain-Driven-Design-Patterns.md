@@ -317,7 +317,7 @@ public sealed class EntityFactory : IUserFactory, ICustomerFactory, IAccountFact
 
 ### Domain Service
 
-
+Useful functions cross Entities.
 
 ```c#
 public class AccountService
@@ -382,6 +382,10 @@ public class AccountService
     }
 }
 ```
+
+Rules of thumb:
+
+1. It should not call transaction methods, should not call a Unit Of Work method.
 
 ### Application Service
 
