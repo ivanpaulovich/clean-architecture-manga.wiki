@@ -385,4 +385,4 @@ public class AccountService
 
 ### Application Service
 
-See [Use Case](#Use-Cases).
+See [Use Case](#use-case).
