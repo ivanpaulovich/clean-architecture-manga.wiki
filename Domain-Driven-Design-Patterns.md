@@ -1,5 +1,15 @@
 The following patterns are known to describe business solutions.
 
+- [Value Object](#value-object)
+- [Entity](#entity)
+- [Aggregate Root](#aggregate-root)
+- [Repository](#repository)
+- [Use Case](#use-case)
+- [Bounded Context](#bounded-context)
+- [Entity Factory](#entity-factory)
+- [Domain Service](#domain-service)
+- [Application Service](#application-service)
+
 ### Value Object
 
 Encapsulate the tiny domain business rules. Structures that are unique by their properties and the whole object is immutable, once it is created its state can not change.
