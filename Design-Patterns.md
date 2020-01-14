@@ -1,5 +1,16 @@
 The following Design Patterns will help you continue implementing use cases in a consistent way.
 
+- [Controller](#controller)
+- [ViewModel](#viewmodel)
+- [Presenter](#presenter)
+  * [Standard Output](#standard-output)
+  * [Error Output](#error-output)
+  * [Alternative Output](#alternative-output)
+- [Unit of Work](#unit-of-work)
+- [First-Class Collections](#first-class-collections)
+- [Factory](#factory)
+- [Component](#component)
+
 ### Controller
 
 Controllers receive Requests, build the Input message then call the Use Case, you should notice that the controller do not build the Response, instead this responsibility is delegated to the presenter object.
