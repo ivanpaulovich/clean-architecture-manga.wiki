@@ -1,3 +1,7 @@
+- [Running the Application Locally](#running-the-application-locally)
+- [Running the Tests Locally](#running-the-tests-locally)
+- [Continuous Integration & Continuous Deployment](#continuous-integration---continuous-deployment)
+
 ### Running the Application Locally
 
 Manga is a cross-platform application, you can run it from Mac, Windows or Unix. To develop new features, you may use Visual Studio or Visual Studio Code :heart:.
