@@ -1,3 +1,8 @@
+- [Domain](#domain)
+- [Application](#application)
+- [Infrastructure](#infrastructure)
+- [User Interface](#user-interface)
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/ivanpaulovich/clean-architecture-manga/master/docs/clean-architecture-manga-layers.png" alt="Layers" style="max-width:100%;">
 </p>
