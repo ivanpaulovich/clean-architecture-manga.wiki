@@ -1,5 +1,5 @@
 ## Index of Clean Architecture Manga
-### [Home](#learn-how-to-design-modular-applications)
+### [Home](https://github.com/ivanpaulovich/clean-architecture-manga/wiki)
 - [Motivation](#motivation)
   * [Learn how to design modular applications](#learn-how-to-design-modular-applications)
   * [Explore the .NET Core features](#explore-the-net-core-features)
