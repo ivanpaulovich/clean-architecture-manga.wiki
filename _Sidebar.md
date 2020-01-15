@@ -65,4 +65,4 @@
 * [Continuous Integration & Continuous Deployment](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/DevOps#continuous-integration-continuous-deployment)
 ### [Docker](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Docker)
 * [SQL Server](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Docker#sql-server)
-* [Related Content and Projects](#related-content-and-projects)
+### [Related Content and Projects](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Related-Content-and-Projects)
