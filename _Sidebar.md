@@ -1,4 +1,10 @@
 ## Index of Clean Architecture Manga
+### [Home](#learn-how-to-design-modular-applications)
+- [Motivation](#motivation)
+  * [Learn how to design modular applications](#learn-how-to-design-modular-applications)
+  * [Explore the .NET Core features](#explore-the-net-core-features)
+  * [Learn from the open source community](#learn-from-the-open-source-community)
+- [Contributing](#contributing)
 
 * [Use Cases](#use-cases)
 * [Flow of Control](#register-flow-of-control)
