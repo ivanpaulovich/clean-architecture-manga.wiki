@@ -38,8 +38,7 @@
 - [Application](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Separation-of-Concerns#application)
 - [Infrastructure](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Separation-of-Concerns#infrastructure)
 - [User Interface](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Separation-of-Concerns#user-interface)
-
-* [Encapsulation](#encapsulation)
+### [Encapsulation](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Encapsulation)
 * [Test-Driven Development TDD](#test-driven-development-tdd)
   * [Fakes](#fakes)
 ### [SOLID](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/SOLID)
