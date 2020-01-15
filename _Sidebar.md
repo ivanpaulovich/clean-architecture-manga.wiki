@@ -1,11 +1,10 @@
 ## Index of Clean Architecture Manga
 ### [Home](https://github.com/ivanpaulovich/clean-architecture-manga/wiki)
-- [Motivation](#motivation)
-  * [Learn how to design modular applications](#learn-how-to-design-modular-applications)
-  * [Explore the .NET Core features](#explore-the-net-core-features)
-  * [Learn from the open source community](#learn-from-the-open-source-community)
-- [Contributing](#contributing)
-
+- [Motivation](https://github.com/ivanpaulovich/clean-architecture-manga/wiki#motivation#motivation)
+  * [Learn how to design modular applications](https://github.com/ivanpaulovich/clean-architecture-manga/wiki#motivation#learn-how-to-design-modular-applications)
+  * [Explore the .NET Core features](https://github.com/ivanpaulovich/clean-architecture-manga/wiki#motivation#explore-the-net-core-features)
+  * [Learn from the open source community](https://github.com/ivanpaulovich/clean-architecture-manga/wiki#motivation#learn-from-the-open-source-community)
+- [Contributing](https://github.com/ivanpaulovich/clean-architecture-manga/wiki#motivation#contributing)
 * [Use Cases](#use-cases)
 * [Flow of Control](#register-flow-of-control)
   * [Register Flow of Control](#register-flow-of-control)
