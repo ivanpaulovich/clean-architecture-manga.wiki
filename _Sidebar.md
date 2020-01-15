@@ -63,6 +63,6 @@
 * [Running the Application Locally](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/DevOps#running-the-application-locally)
 * [Running the Tests Locally](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/DevOps#running-the-tests-locally)
 * [Continuous Integration & Continuous Deployment](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/DevOps#continuous-integration-continuous-deployment)
-* [Docker](#docker)
-* [SQL Server](#sql-server)
+### [Docker](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Docker)
+* [SQL Server](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Docker#sql-server)
 * [Related Content and Projects](#related-content-and-projects)
