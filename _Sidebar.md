@@ -40,7 +40,7 @@
 - [User Interface](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Separation-of-Concerns#user-interface)
 ### [Encapsulation](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Encapsulation)
 ### [Test-Driven Development TDD](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Test-Driven-Development)
-  * [Fakes](#fakes)
+### [Fakes](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Fakes)
 ### [SOLID](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/SOLID)
 - [Single Responsibility Principle](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/SOLID#single-responsibility-principle)
 - [Open-Closed Principle](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/SOLID#open-closed-principle)
