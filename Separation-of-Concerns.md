@@ -9,7 +9,7 @@
 
 ### Domain
 
-The package that contains the `High Level Modules` which describe the Domain via Aggregate Roots, Entities and Value Objects. By design this project is `Highly Abstract` and `Stable`, in other terms this package contains a considerable amount of interfaces and should not depend on external libraries and frameworks. Ideally it should be loosely coupled even to the .NET Framework.
+The package that contains the `High Level Modules` which describe the Domain via [Aggregate Roots](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Domain-Driven-Design-Patterns#aggregate-root), [Entities](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Domain-Driven-Design-Patterns#entity) and Value Objects. By design this project is `Highly Abstract` and `Stable`, in other terms this package contains a considerable amount of interfaces and should not depend on external libraries and frameworks. Ideally it should be loosely coupled even to the .NET Framework.
 
 ### Application
 
@@ -21,4 +21,4 @@ The infrastructure layer is responsible to implement the `Adapters` to the `Seco
 
 ### User Interface
 
-Responsible for rendering the Graphical User Interface (GUI) to interact with the User or other systems. Made of Controllers which receive HTTP Requests and Presenters which converts the application outputs into ViewModels that are rendered as HTTP Responses. On ASP.NET it is the application entry-point, in our case the application entry-point knows the DI Container and all dependencies.
+Responsible for rendering the Graphical User Interface (GUI) to interact with the User or other systems. Made of [Controllers](https://github.com/ivanpaulovich/clean-architecture-manga/wiki/Design-Patterns#controller) which receive HTTP Requests and Presenters which converts the application outputs into ViewModels that are rendered as HTTP Responses. On ASP.NET it is the application entry-point, in our case the application entry-point knows the DI Container and all dependencies.
