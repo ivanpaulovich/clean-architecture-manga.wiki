@@ -30,4 +30,10 @@ Very similar to Ports and Adapters, I would add that data objects cross boundari
 
 ### Clean Architecture Style
 
-An application architecture implementation guided by tests cases.
+The Clean Architecture style focus on a loosely coupled implementation of use cases and it is summarized as:
+
+1. It is an architecture style that the Use Cases are the central organizing structure.
+1. Follows the Ports and Adapters pattern.
+  * The implementation is guided by tests (TDD Outside-In).
+  * Decoupled from technology details.
+1. Follows lots of principles (Stable Abstractions Principle, Stable Dependencies Principle, SOLID and so on).
