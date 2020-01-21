@@ -34,7 +34,8 @@ This is continually updated, open source project.
 
 Feel free to submit pull requests to help:
 
-* Fix errors
-* Improve sections
-* Add new sections
-* Submit questions and bugs
+* Fix errors.
+* Improve sections.
+* Add new sections.
+* Submit questions and bugs.
+* I am part of a large network of Brazilian developers, to include them in the discussions I pinned the [Discussão em Português](https://github.com/ivanpaulovich/clean-architecture-manga/issues/149).
