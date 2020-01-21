@@ -6,7 +6,7 @@
 
 Sample implementation of the **Clean Architecture Principles with .NET Core**. Use cases as central organizing structure, decoupled from frameworks and technology details. Built with small components that are developed and tested in isolation.
 
-**Manga** is a virtual Wallet application in which a customer can register an account then manage the balance with `Deposits`, `Withdraws` and `Transfers`.
+**Manga is a Virtual Wallet** application in which a customer can register an account then manage the balance with `Deposits`, `Withdraws` and `Transfers`.
 
 ## Motivation
 
