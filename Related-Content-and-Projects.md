@@ -1,5 +1,6 @@
 | Video                                 | Date         |
 |---------------------------------------|--------------|
+| [DDD Tactical Design and Clean Architecture - Stockholm Domain-Driven Design Meetup](https://www.youtube.com/watch?v=hf_XBb5cSoA)| January 30, 2020  |
 | [Clean Architecture Essentials - Stockholm Software Crafstmanship Meetup](https://dev.to/ivanpaulovich/clean-architecture-essentials-5a0m)| November 11, 2019  |
 | [Hexagonal and Clean Architecture styles. Same or Different?](https://www.youtube.com/watch?v=FNQbyZu-NAo)| Sep 16, 2019  |
 | [Clean Architecture Essentials](https://www.youtube.com/watch?v=NjPjCxTIf4M)| Sep 13, 2019  |
