@@ -14,7 +14,7 @@ Interfaces like `ICustomerRepository`, `IOutputPort` and `IUnitOfWork` are ports
 
 The interface implementations, they are specific to a technology and bring external capabilities. For instance the `CustomerRepository` inside the `EntityFrameworkDataAccess` folder provides capabilities to consume an SQL Server database.
 
-![Ports and Adapters](https://raw.githubusercontent.com/ivanpaulovich/clean-architecture-manga/master/docs/clean-architecture-manga-ports-and-adapters.png)
+![Ports and Adapters](https://raw.githubusercontent.com/ivanpaulovich/clean-architecture-manga/docs/docs/clean-architecture-manga-ports-and-adapters.png)
 
 #### The Left Side
 
