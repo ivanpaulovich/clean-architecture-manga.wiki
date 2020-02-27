@@ -8,7 +8,7 @@ The flow of control begins at the controller, moves through the use case, and th
 4. The `RegisterPresenter` builds the HTTP response message.
 5. The `CustomersController` asks the presenter for the current response message.
 
-![Register Flow of Control](https://github.com/ivanpaulovich/clean-architecture-manga/blob/master/docs/register-flow-of-control.svg)
+![Register Flow of Control](https://github.com/ivanpaulovich/clean-architecture-manga/blob/docs/docs/register-flow-of-control.svg)
 
 ### Get Customer Details Flow of Control
 
