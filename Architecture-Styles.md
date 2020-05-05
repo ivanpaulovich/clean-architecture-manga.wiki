@@ -26,7 +26,7 @@ The Secondary Actors are usually Databases, Cloud Services or other systems.
 
 ### Onion Architecture Style
 
-Very similar to Ports and Adapters, I would add that data objects cross boundaries as simple data structures. For instance, when the controller execute an use case it passes and immutable Input message. When the use cases calls an Presenter it gives a Output message (Data Transfer Objects if you like).
+Very similar to Ports and Adapters, I would add that data objects cross boundaries as simple data structures. For instance, when the controller execute an use case it passes and immutable Input message. When the use cases calls a Presenter it gives an Output message (Data Transfer Objects if you like).
 
 ### Clean Architecture Style
 
@@ -34,6 +34,6 @@ The Clean Architecture style focus on a loosely coupled implementation of use ca
 
 1. It is an architecture style that the Use Cases are the central organizing structure.
 1. Follows the Ports and Adapters pattern.
-  * The implementation is guided by tests (TDD Outside-In).
-  * Decoupled from technology details.
+   * The implementation is guided by tests (TDD Outside-In).
+   * Decoupled from technology details.
 1. Follows lots of principles (Stable Abstractions Principle, Stable Dependencies Principle, SOLID and so on).
