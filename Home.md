@@ -4,9 +4,9 @@
   * [Learn from the open source community](https://github.com/ivanpaulovich/clean-architecture-manga/wiki#learn-from-the-open-source-community)
 - [Contributing](https://github.com/ivanpaulovich/clean-architecture-manga/wiki#contributing)
 
-Sample implementation of the **Clean Architecture Principles with .NET Core**. Use cases as central organizing structure, decoupled from frameworks and technology details. Built with small components that are developed and tested in isolation.
+The sample implementation of the **Clean Architecture Principles with .NET Core**. Use cases as a central organizing structure, decoupled from frameworks, and technology details. Built with small components that are developed and tested in isolation.
 
-**Manga is a Virtual Wallet** application in which a customer can register an account then manage the balance with `Deposits`, `Withdraws` and `Transfers`.
+**Manga is a Virtual Wallet** application in which a customer can register an account then manage the balance by `Deposits`, `Withdraws`, and `Transfers`.
 
 ## Motivation
 
@@ -16,15 +16,15 @@ Sample implementation of the **Clean Architecture Principles with .NET Core**. U
 
 ### Learn how to design modular applications
 
-Learning how to design modular applications will help you become a better engineer. Designing modular applications is the holy grail of software architecture, it is hard to find engineers experienced on designing applications which allows adding new features in a steady speed.
+Learning how to design modular applications will help you become a better engineer. Designing modular applications is the holy grail of software architecture, it is hard to find engineers experienced in designing applications which allows adding new features at a steady speed.
 
 ### Explore the .NET Core features
 
 .NET Core brings a sweet development environment, an extensible and cross-platform framework. We will explore the benefits of it in the infrastructure layer and we will reduce its importance in the application and domain layers. The same rule is applied for modern C# language syntax.
 
-### Learn from the open source community
+### Learn from the open-source community
 
-This is continually updated, open source project.
+This is a continually updated open-source project.
 
 [Contributions](#contributors-) are welcome!
 
