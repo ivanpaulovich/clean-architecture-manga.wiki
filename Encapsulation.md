@@ -1,4 +1,4 @@
-> Given a class, the sum of its members complexity should be less that the sum of its parts in isolation.
+> Given a class, the sum of its members complexity should be less than the sum of its parts in isolation.
 
 Suppose there is a `Customer` entity like this:
 
