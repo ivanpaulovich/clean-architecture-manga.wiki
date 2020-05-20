@@ -1,4 +1,4 @@
-Use Cases are algorithms that interpret the input to generate the output data, their implementation should be closer as possible to the business vocabulary.
+Use Cases are algorithms that interpret the input to generate the output data, their implementation should be as close as possible to the business vocabulary.
 
 When talking about a use case, it does not matter if it a Mobile or a Desktop application, use cases are delivery independent. The most important about use cases is how they interact with the actors.
 
