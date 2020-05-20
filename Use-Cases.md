@@ -17,7 +17,7 @@ Following the list of Use Cases:
 
 | Use Case             | Description                                                           |
 |----------------------|-----------------------------------------------------------------------|
-| Register             | An customer can register an account using his personal details.       |
+| Register             | A customer can register an account using his personal details.        |
 | Deposit              | The customer can deposit an amount.                                   |
 | Transfer             | The customer can transfer money from one account to another.          |
 | Withdraw             | A customer can withdraw money but not more than the current balance.  |
