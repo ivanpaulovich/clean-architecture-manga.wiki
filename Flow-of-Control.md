@@ -12,7 +12,7 @@ The flow of control begins at the controller, moves through the use case, and th
 
 ### Get Customer Details Flow of Control
 
-1. A request is received by the `CustomersController` then then `GetCustomer` action is invoked.
+1. A request is received by the `CustomersController` then the `GetCustomer` action is invoked.
 2. The `GetCustomer` action creates an `GetCustomerDetailsInput` message then  `GetCustomerDetails` use case is called.
 3. The `GetCustomerDetails` use case asks the repositories about the `Customer` and the `Account`. It could call the `NotFound` or the `Default` output port of the `GetCustomerDetailsPresenter` if it exists or does not.
 4. The `GetCustomerDetailsPresenter` builds the HTTP response message.
