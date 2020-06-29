@@ -1,1 +1,0 @@
-You are welcome to contribute to the Clean Architecture Wiki.
