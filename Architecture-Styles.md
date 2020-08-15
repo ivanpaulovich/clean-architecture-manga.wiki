@@ -26,7 +26,7 @@ The Secondary Actors are usually Databases, Cloud Services or other systems.
 
 ### Onion Architecture Style
 
-Very similar to Ports and Adapters, I would add that data objects cross boundaries as simple data structures. For instance, when the controller execute an use case it passes and immutable Input message. When the use cases calls a Presenter it gives an Output message (Data Transfer Objects if you like).
+Very similar to Ports and Adapters, I would add that data objects cross boundaries as simple data structures. For instance, when the controller execute a use case it passes an immutable Input message. When the use cases calls a Presenter it gives an Output message (Data Transfer Objects if you like).
 
 ### Clean Architecture Style
 
